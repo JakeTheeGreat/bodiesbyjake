@@ -59,8 +59,9 @@
     color: var(--gold);
     text-decoration: none;
     white-space: nowrap;
+    margin-right: 1.5rem;
   }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links { display: flex; gap: 0.85rem; list-style: none; }
   .nav-links a {
     color: var(--muted);
     text-decoration: none;
@@ -71,6 +72,8 @@
     white-space: nowrap;
   }
   .nav-links a:hover { color: var(--gold-lt); }
+  .nav-links a.nav-shop { color: var(--gold); font-weight: 600; }
+  .nav-links a.nav-shop:hover { color: var(--gold-lt); }
   .nav-cta {
     background: var(--gold);
     color: var(--black);
@@ -897,6 +900,7 @@
 <nav>
   <a href="#top" class="nav-logo">Bodies By Jake</a>
   <ul class="nav-links">
+    <li><a href="shop.html" class="nav-shop">Shop</a></li>
     <li><a href="#services">In-Person</a></li>
     <li><a href="online-personal-training.html">Online Coaching</a></li>
     <li><a href="pricing.html">Pricing</a></li>
@@ -938,7 +942,8 @@
     Whether you train with me in the gym or online, your program lives in the Bodies By Jake mobile app.
   </p>
   <div class="hero-actions">
-    <a href="#consult" class="btn-primary">Claim Your Free Fitness Assessment</a>
+    <a href="shop.html" class="btn-primary">Shop Programs</a>
+    <a href="#consult" class="btn-ghost">Claim Your Free Fitness Assessment</a>
     <a href="#transformations" class="btn-ghost">See Client Results</a>
   </div>
   <div class="hero-stats">
@@ -1546,6 +1551,7 @@
   </div>
   <ul class="footer-links">
     <li><a href="#top">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
     <li><a href="#services">In-Person Training</a></li>
     <li><a href="online-personal-training.html">Online Coaching</a></li>
     <li><a href="app.html">The App</a></li>
