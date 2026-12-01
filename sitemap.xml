@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.bodiesbyjake.com/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bodiesbyjake.com/shop.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.bodiesbyjake.com/online-personal-training.html</loc>
@@ -27,5 +31,21 @@
   <url>
     <loc>https://www.bodiesbyjake.com/become-a-personal-trainer.html</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bodiesbyjake.com/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bodiesbyjake.com/blog/marathon-race-week-preparation.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bodiesbyjake.com/blog/six-pack-isnt-unattainable.html</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bodiesbyjake.com/blog/finding-movement-you-enjoy.html</loc>
+    <lastmod>2026-11-27</lastmod>
   </url>
 </urlset>

@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/shop", "destination": "/shop.html" }
+  ],
   "redirects": [
     {
       "source": "/:path*",
