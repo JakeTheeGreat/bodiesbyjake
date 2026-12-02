@@ -1,0 +1,145 @@
+/* Bodies By Jake — Listen (read-aloud) player */
+
+.bbj-listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin-top: 1.35rem;
+  max-width: 36rem;
+}
+
+.bbj-listen[hidden] {
+  display: none !important;
+}
+
+.bbj-listen-play,
+.bbj-listen-stop {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.55rem 1rem 0.5rem;
+  border: 1px solid var(--gold, #C9A84C);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold-lt, #E2C47A);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.bbj-listen-play svg,
+.bbj-listen-stop svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.bbj-listen-play:hover,
+.bbj-listen-stop:hover {
+  background: var(--gold, #C9A84C);
+  color: var(--black, #0a0a0a);
+  border-color: var(--gold, #C9A84C);
+}
+
+.bbj-listen-play:focus-visible,
+.bbj-listen-stop:focus-visible,
+.bbj-listen-speeds button:focus-visible {
+  outline: 2px solid var(--gold-lt, #E2C47A);
+  outline-offset: 3px;
+}
+
+.bbj-listen-play[aria-pressed="true"] {
+  background: var(--gold, #C9A84C);
+  color: var(--black, #0a0a0a);
+}
+
+.bbj-listen-stop[hidden] {
+  display: none !important;
+}
+
+.bbj-listen-speeds {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border, #242424);
+  border-radius: 999px;
+  background: var(--card, #161616);
+}
+
+.bbj-listen-speeds button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted, #888888);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bbj-listen-speeds button[aria-pressed="true"] {
+  background: var(--gold, #C9A84C);
+  color: var(--black, #0a0a0a);
+}
+
+.bbj-listen-speeds button:hover:not([aria-pressed="true"]) {
+  color: var(--cream, #F5F2EC);
+}
+
+.bbj-listen-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Follow-along highlight: word spans only, article copy is unchanged */
+.bbj-w {
+  border-radius: 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.bbj-w.bbj-s-active {
+  background: rgba(201, 168, 76, 0.22);
+  color: var(--white, #F5F2EC);
+}
+
+.bbj-w.bbj-w-active {
+  background: var(--gold, #C9A84C);
+  color: var(--black, #0a0a0a);
+}
+
+@media (max-width: 420px) {
+  .bbj-listen {
+    gap: 0.5rem 0.6rem;
+  }
+  .bbj-listen-play,
+  .bbj-listen-stop {
+    padding: 0.5rem 0.85rem 0.45rem;
+    font-size: 1rem;
+  }
+}
