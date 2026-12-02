@@ -1,14 +1,15 @@
 /**
  * Bodies By Jake — Listen
- * Browser Web Speech API read-aloud with follow-along highlighting.
- * Free, no API key. Shared by every page that includes this file.
+ * Prefers a pre-recorded narration MP3 when /audio/<slug>.mp3 exists
+ * (blog posts). Falls back to the browser Web Speech API with
+ * follow-along highlighting. Shared by every page that includes this file.
  */
 (function (root) {
   'use strict';
 
   var GOLD_RATES = [1, 1.25, 1.5];
   var IOS_CHUNK = 200;
-  var SKIP_CLOSEST = 'nav, .site-top, footer, form, #consult, .bbj-listen, script, style, svg, noscript, .faq-arrow, .hero-actions, .urgency-banner, .nav-cta, .hero-stats, .google-reviews-badge, .gr-nav, .btn-primary, .btn-ghost, .blog-card-link, .section-eyebrow, .hero-eyebrow, .blog-card-date';
+  var SKIP_CLOSEST = 'nav, .site-top, footer, form, #consult, .bbj-listen, script, style, svg, noscript, figcaption, .faq-arrow, .hero-actions, .urgency-banner, .nav-cta, .hero-stats, .google-reviews-badge, .gr-nav, .btn-primary, .btn-ghost, .blog-card-link, .section-eyebrow, .hero-eyebrow, .blog-card-date';
   var SKIP_SECTION_IDS = {
     consult: true,
     app: true,
@@ -33,7 +34,13 @@
     statusEl: null,
     speedBtns: [],
     currentUtterance: null,
-    voicesReady: false
+    voicesReady: false,
+    mode: 'speech',
+    audio: null,
+    scrubEl: null,
+    timeCurEl: null,
+    timeDurEl: null,
+    seeking: false
   };
 
   function isIOS() {
@@ -43,6 +50,118 @@
 
   function speechSupported() {
     return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  }
+
+  function audioUrlForPage() {
+    var path = (location.pathname || '').replace(/\/+$/, '') || '/';
+    var match = path.match(/\/blog\/([^/]+?)(?:\.html)?$/);
+    if (!match) return null;
+    var slug = match[1];
+    if (!slug || slug === 'index') return null;
+    return '/audio/' + encodeURIComponent(slug) + '.mp3';
+  }
+
+  function probeAudio(url, cb) {
+    var audio = new Audio();
+    var settled = false;
+    function finish(ok) {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      audio.removeEventListener('loadedmetadata', onOk);
+      audio.removeEventListener('error', onErr);
+      cb(ok ? audio : null);
+    }
+    function onOk() { finish(true); }
+    function onErr() { finish(false); }
+    var timer = window.setTimeout(function () { finish(false); }, 5000);
+    audio.preload = 'metadata';
+    audio.addEventListener('loadedmetadata', onOk);
+    audio.addEventListener('error', onErr);
+    try {
+      audio.src = url;
+      audio.load();
+    } catch (e) {
+      finish(false);
+      return;
+    }
+    if (audio.readyState >= 1) finish(true);
+  }
+
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function updateProgress() {
+    if (state.mode !== 'mp3' || !state.audio) return;
+    var duration = state.audio.duration;
+    var current = state.audio.currentTime || 0;
+    if (!isFinite(duration)) duration = 0;
+    if (state.timeCurEl) state.timeCurEl.textContent = formatTime(current);
+    if (state.timeDurEl) state.timeDurEl.textContent = formatTime(duration);
+    if (state.scrubEl && !state.seeking) {
+      state.scrubEl.max = String(duration || 0);
+      state.scrubEl.value = String(current);
+    }
+    if (state.playing && !state.paused) {
+      setStatus('Playing ' + formatTime(current) + ' of ' + formatTime(duration));
+    }
+  }
+
+  function attachProgress(player) {
+    var row = document.createElement('div');
+    row.className = 'bbj-listen-progress-row';
+
+    var current = document.createElement('span');
+    current.className = 'bbj-listen-time';
+    current.textContent = '0:00';
+
+    var scrub = document.createElement('input');
+    scrub.type = 'range';
+    scrub.className = 'bbj-listen-scrub';
+    scrub.min = '0';
+    scrub.max = '0';
+    scrub.step = '0.1';
+    scrub.value = '0';
+    scrub.setAttribute('aria-label', 'Playback position');
+
+    var duration = document.createElement('span');
+    duration.className = 'bbj-listen-time';
+    duration.textContent = '0:00';
+
+    row.appendChild(current);
+    row.appendChild(scrub);
+    row.appendChild(duration);
+    player.appendChild(row);
+
+    state.scrubEl = scrub;
+    state.timeCurEl = current;
+    state.timeDurEl = duration;
+
+    scrub.addEventListener('input', function () {
+      state.seeking = true;
+      current.textContent = formatTime(parseFloat(scrub.value) || 0);
+    });
+    function commitSeek() {
+      if (state.audio) {
+        try { state.audio.currentTime = parseFloat(scrub.value) || 0; } catch (e) {}
+      }
+      state.seeking = false;
+      updateProgress();
+    }
+    scrub.addEventListener('change', commitSeek);
+    scrub.addEventListener('keyup', function (e) {
+      if (e.key === 'Enter') commitSeek();
+    });
+  }
+
+  function insertPlayer(player, placement) {
+    if (placement.nextSibling) placement.parentNode.insertBefore(player, placement.nextSibling);
+    else placement.parentNode.appendChild(player);
   }
 
   function normalizeSpace(text) {
@@ -480,6 +599,24 @@
   }
 
   function play() {
+    if (state.mode === 'mp3') {
+      if (!state.audio) return;
+      state.audio.playbackRate = state.rate;
+      var playPromise = state.audio.play();
+      state.playing = true;
+      state.paused = false;
+      setStatus('Playing narration');
+      updateChrome();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(function () {
+          state.playing = false;
+          state.paused = false;
+          setStatus('Unable to play audio');
+          updateChrome();
+        });
+      }
+      return;
+    }
     if (!state.sentences.length) return;
     loadVoices();
     if (state.paused && !isIOS()) {
@@ -500,6 +637,15 @@
   }
 
   function pause() {
+    if (state.mode === 'mp3') {
+      if (!state.audio || !state.playing || state.paused) return;
+      try { state.audio.pause(); } catch (e) {}
+      state.playing = false;
+      state.paused = true;
+      setStatus('Paused');
+      updateChrome();
+      return;
+    }
     if (!state.playing || state.paused) return;
     state.paused = true;
     state.playing = false;
@@ -516,13 +662,20 @@
   }
 
   function stop(finished) {
+    if (state.mode === 'mp3' && state.audio) {
+      try {
+        state.audio.pause();
+        state.audio.currentTime = 0;
+      } catch (e) {}
+    }
     state.playing = false;
     state.paused = false;
     state.index = 0;
     lastScrollEl = null;
-    cancelSpeech();
+    if (state.mode !== 'mp3') cancelSpeech();
     clearHighlight();
     setStatus(finished ? 'Finished reading' : 'Stopped');
+    updateProgress();
     updateChrome();
   }
 
@@ -536,6 +689,11 @@
     if (GOLD_RATES.indexOf(next) === -1) next = 1;
     var changed = next !== state.rate;
     state.rate = next;
+    if (state.mode === 'mp3' && state.audio) {
+      state.audio.playbackRate = next;
+      updateChrome();
+      return;
+    }
     updateChrome();
     if (changed && (state.playing || state.paused)) {
       var idx = state.index;
@@ -618,33 +776,59 @@
     return wrap;
   }
 
-  function init() {
-    if (state.inited) return state;
-    state.inited = true;
+  function setupSpeech(kind, placement) {
     if (!speechSupported()) {
       state.supported = false;
-      return state;
+      return;
     }
     state.supported = true;
+    state.mode = 'speech';
     loadVoices();
     if (window.speechSynthesis.onvoiceschanged !== undefined) {
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
-
-    var kind = pageKind();
     var roots = collectRoots(kind).filter(Boolean);
-    var placement = findPlacement(kind);
-    if (!roots.length || !placement) return state;
-
+    if (!roots.length) return;
     var sentences = buildSentences(roots);
     state.roots = roots;
     state.sentences = sentences;
-    if (!sentences.length) return state;
-
-    var player = buildPlayer();
-    if (placement.nextSibling) placement.parentNode.insertBefore(player, placement.nextSibling);
-    else placement.parentNode.appendChild(player);
+    if (!sentences.length) return;
+    insertPlayer(buildPlayer(), placement);
     updateChrome();
+  }
+
+  function setupMp3(audio, placement) {
+    state.mode = 'mp3';
+    state.supported = true;
+    state.audio = audio;
+    audio.preload = 'auto';
+    audio.playbackRate = state.rate;
+    audio.addEventListener('timeupdate', updateProgress);
+    audio.addEventListener('loadedmetadata', updateProgress);
+    audio.addEventListener('ended', function () { stop(true); });
+    var player = buildPlayer();
+    attachProgress(player);
+    insertPlayer(player, placement);
+    updateProgress();
+    updateChrome();
+  }
+
+  function init() {
+    if (state.inited) return state;
+    state.inited = true;
+    var kind = pageKind();
+    var placement = findPlacement(kind);
+    if (!placement) return state;
+
+    var url = audioUrlForPage();
+    if (url) {
+      probeAudio(url, function (audio) {
+        if (audio) setupMp3(audio, placement);
+        else setupSpeech(kind, placement);
+      });
+      return state;
+    }
+    setupSpeech(kind, placement);
     return state;
   }
 
