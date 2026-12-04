@@ -1,7 +1,7 @@
 /**
  * Bodies By Jake — Listen
  * Prefers a pre-recorded narration MP3 when /audio/<slug>.mp3 exists
- * (blog posts). Falls back to the browser Web Speech API with
+ * (every page and blog post; / -> home.mp3, /blog/ -> blog.mp3). Falls back to the browser Web Speech API with
  * follow-along highlighting. Shared by every page that includes this file.
  */
 (function (root) {
@@ -54,9 +54,17 @@
 
   function audioUrlForPage() {
     var path = (location.pathname || '').replace(/\/+$/, '') || '/';
-    var match = path.match(/\/blog\/([^/]+?)(?:\.html)?$/);
-    if (!match) return null;
-    var slug = match[1];
+    var slug = null;
+    var match;
+    if (path === '/' || path === '/index.html') {
+      slug = 'home';
+    } else if (path === '/blog' || path === '/blog/index.html') {
+      slug = 'blog';
+    } else if ((match = path.match(/^\/blog\/([^/]+?)(?:\.html)?$/))) {
+      slug = match[1];
+    } else if ((match = path.match(/^\/([^/]+?)(?:\.html)?$/))) {
+      slug = match[1];
+    }
     if (!slug || slug === 'index') return null;
     return '/audio/' + encodeURIComponent(slug) + '.mp3';
   }
