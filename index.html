@@ -756,12 +756,6 @@
     transform: scale(1.02);
     filter: grayscale(0%);
   }
-  .transform-card--pair > picture {
-    width: calc(50% - 1px);
-    overflow: hidden;
-  }
-  .transform-card--pair > picture:first-child { left: 0; right: auto; }
-  .transform-card--pair > picture:nth-child(2) { left: auto; right: 0; }
   .transform-overlay {
     position: absolute; bottom: 0; left: 0; right: 0;
     padding: 1.5rem;
@@ -788,6 +782,12 @@
     font-style: italic;
     color: var(--gold);
     font-size: 1.02rem;
+    line-height: 1.35;
+  }
+  .transform-stat {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
     line-height: 1.35;
   }
   .transform-overlay--story .transform-tag { margin-top: 0.15rem; }
@@ -1621,14 +1621,10 @@
     </p>
   </div>
   <div class="transforms-grid fade-up">
-    <div class="transform-card transform-card--pair">
+    <div class="transform-card">
       <picture>
-        <source srcset="images/transformations/loren-1.webp" type="image/webp"/>
-        <img src="images/transformations/loren-1.jpg" alt="Loren, Bodies By Jake client, gym mirror progress photo" width="1054" height="1600" loading="lazy" decoding="async"/>
-      </picture>
-      <picture>
-        <source srcset="images/transformations/loren-2.webp" type="image/webp"/>
-        <img src="images/transformations/loren-2.jpg" alt="Loren, Bodies By Jake client, gym mirror progress photo flexing" width="1213" height="1600" loading="lazy" decoding="async" style="object-position:72% center"/>
+        <source srcset="images/transformations/IMG_7358.webp" type="image/webp"/>
+        <img src="images/transformations/IMG_7358.jpg" alt="Client transformation showing core definition from body recomposition training" width="1600" height="1600" loading="lazy" decoding="async"/>
       </picture>
       <div class="transform-overlay transform-overlay--story">
         <p class="transform-name">Loren</p>
@@ -1641,28 +1637,36 @@
         <source srcset="images/transformations/IMG_3704.webp" type="image/webp"/>
         <img src="images/transformations/IMG_3704.jpg" alt="San Antonio personal training client transformation: 35 lbs lost, 17% body fat reduction" width="1280" height="1600" loading="lazy" decoding="async"/>
       </picture>
-      <div class="transform-overlay"><span class="transform-tag">35 lbs Lost · 17% BF Reduction</span></div>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-name">Glenn</p>
+        <p class="transform-quote">“Working with him has made a huge difference.”</p>
+        <p class="transform-stat">35 lbs Lost · 17% BF Reduction</p>
+        <span class="transform-tag">5-star Google review</span>
+      </div>
     </div>
     <div class="transform-card">
       <picture>
         <source srcset="images/transformations/IMG_7355.webp" type="image/webp"/>
         <img src="images/transformations/IMG_7355.jpg" alt="Personal training client before and after: 35+ lbs fat lost, 10 lbs muscle gained" width="1600" height="1600" loading="lazy" decoding="async"/>
       </picture>
-      <div class="transform-overlay"><span class="transform-tag">35+ lbs Fat Lost · 10 lbs Muscle Gained</span></div>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-name">Peter</p>
+        <p class="transform-quote">“Don't be your own cage you use to limit yourself.”</p>
+        <p class="transform-stat">35+ lbs Fat Lost · 10 lbs Muscle Gained</p>
+        <span class="transform-tag">5-star Google review</span>
+      </div>
     </div>
     <div class="transform-card">
       <picture>
         <source srcset="images/transformations/IMG_7357.webp" type="image/webp"/>
         <img src="images/transformations/IMG_7357.jpg" alt="Female client full body recomposition with San Antonio personal trainer Jake" width="1600" height="1600" loading="lazy" decoding="async"/>
       </picture>
-      <div class="transform-overlay"><span class="transform-tag">Full Body Recomposition</span></div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/IMG_7358.webp" type="image/webp"/>
-        <img src="images/transformations/IMG_7358.jpg" alt="Client transformation showing core definition from body recomposition training" width="1600" height="1600" loading="lazy" decoding="async"/>
-      </picture>
-      <div class="transform-overlay"><span class="transform-tag">Core Definition</span></div>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-name">Brittney</p>
+        <p class="transform-quote">“Jake is hands down the best trainer I've worked with.”</p>
+        <p class="transform-stat">Full Body Recomposition</p>
+        <span class="transform-tag">5-star Google review</span>
+      </div>
     </div>
     <div class="transform-card">
       <picture>
@@ -1670,13 +1674,6 @@
         <img src="images/transformations/IMG_7362.jpg" alt="Client lifestyle recomposition transformation with Bodies By Jake" width="1600" height="1600" loading="lazy" decoding="async" style="object-position:56% center"/>
       </picture>
       <div class="transform-overlay"><span class="transform-tag">Lifestyle Recomposition</span></div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/68F9462E-6E18-4D24-A0AD-2D65DBBD7EAC.webp" type="image/webp"/>
-        <img src="images/transformations/68F9462E-6E18-4D24-A0AD-2D65DBBD7EAC.jpg" alt="Client athletic transformation with strength and endurance training" width="900" height="1600" loading="lazy" decoding="async" style="object-position:center bottom"/>
-      </picture>
-      <div class="transform-overlay"><span class="transform-tag">Athletic Transformation</span></div>
     </div>
     <div class="transform-card">
       <picture>
@@ -1690,7 +1687,12 @@
         <source srcset="images/transformations/IMG_8190.webp" type="image/webp"/>
         <img src="images/transformations/IMG_8190.jpg" alt="Senior personal training client in San Antonio: muscle built, improved mobility and function" width="1600" height="1600" loading="lazy" decoding="async"/>
       </picture>
-      <div class="transform-overlay"><span class="transform-tag">Muscle Built · Improved Mobility & Function</span></div>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-name">Iris</p>
+        <p class="transform-quote">“My back pain is completely gone.”</p>
+        <p class="transform-stat">Muscle Built · Improved Mobility & Function</p>
+        <span class="transform-tag">5-star Google review</span>
+      </div>
     </div>
     <div class="transform-card">
       <picture>
