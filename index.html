@@ -453,53 +453,48 @@
   }
   .gr-text-link-primary { color: var(--gold); border-color: var(--gold-dk); }
 
-  .gr-carousel {
-    display: flex;
-    align-items: stretch;
-    gap: 0.7rem;
-    margin-top: 2rem;
-  }
-  .gr-nav {
-    flex-shrink: 0;
-    width: 40px;
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--gold);
-    font-size: 1.8rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s, color 0.2s;
-    align-self: center;
-    height: 40px;
-    display: none;
-  }
-  .gr-nav:hover,
-  .gr-nav:focus-visible {
-    border-color: var(--gold);
-    background: rgba(201,168,76,0.08);
-    color: var(--gold-lt);
-  }
-  @media (min-width: 800px) {
-    .gr-nav { display: inline-flex; align-items: center; justify-content: center; }
-  }
-  .gr-track {
-    display: flex;
+  .gr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 2px;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    scrollbar-color: var(--gold-dk) var(--card);
-    scrollbar-width: thin;
-    padding: 4px 2px 1rem;
-    flex: 1;
-    outline: none;
+    margin-top: 2rem;
+    min-width: 0;
   }
-  .gr-track:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+  .gr-all { margin-top: 1.35rem; overflow-anchor: none; }
+  .gr-all > summary.gr-expand {
+    display: inline-flex;
+    align-items: center;
+    list-style: none;
+    width: fit-content;
+    max-width: 100%;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold-dk);
+    padding: 14px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .gr-all > summary.gr-expand::-webkit-details-marker { display: none; }
+  .gr-all > summary.gr-expand:hover,
+  .gr-all > summary.gr-expand:focus-visible {
+    border-color: var(--gold);
+    color: var(--gold-lt);
+    background: rgba(201,168,76,0.08);
+  }
+  .gr-all > summary.gr-expand:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .gr-all[open] .gr-expand-closed,
+  .gr-all:not([open]) .gr-expand-open { display: none; }
+  .gr-all .gr-grid { margin-top: 1.35rem; }
   .gr-card {
-    flex: 0 0 min(86vw, 380px);
-    scroll-snap-align: start;
+    min-width: 0;
     background: var(--card);
     border: 1px solid var(--border);
     border-top: 3px solid var(--gold);
@@ -521,12 +516,14 @@
     font-weight: 300;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 7;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
     overflow: hidden;
   }
   .gr-quote-text.is-expanded {
     display: block;
     -webkit-line-clamp: unset;
+    line-clamp: unset;
     overflow: visible;
   }
   .gr-read-more {
@@ -555,8 +552,8 @@
     text-transform: uppercase;
     color: var(--gold);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .gr-track { scroll-behavior: auto; }
+  @media (max-width: 800px) {
+    .gr-grid { grid-template-columns: 1fr; }
   }
 
 
@@ -1026,6 +1023,13 @@
     max-width: 640px;
   }
   .faq-a.open { display: block; }
+  .faq-list details > summary.faq-q {
+    list-style: none;
+  }
+  .faq-list details > summary.faq-q::-webkit-details-marker { display: none; }
+  .faq-list details[open] .faq-a { display: block; }
+  .faq-list details[open] .faq-arrow { transform: rotate(180deg); }
+  .faq-more { margin-top: 2rem; }
 
   /* ── TESTIMONIALS ── */
   .testimonial-card {
@@ -1266,6 +1270,108 @@
   </div>
 </section>
 
+<!-- TRANSFORMATIONS -->
+<section id="transformations" style="background: var(--black);">
+  <div class="transforms-intro fade-up">
+    <div>
+      <p class="section-eyebrow">Real People. Real Results.</p>
+      <h2 class="section-title" style="margin-bottom:0;">Client Transformations</h2>
+    </div>
+    <p style="color:var(--muted); font-size:0.85rem; max-width:320px; line-height:1.7;">
+      Every client started where you are. What changed was the right guidance, the right plan, and genuine accountability.
+    </p>
+  </div>
+  <div class="transforms-grid fade-up">
+    <div class="transform-card transform-card--pair">
+      <picture>
+        <source srcset="images/transformations/loren-1.webp" type="image/webp"/>
+        <img src="images/transformations/loren-1.jpg" alt="Bodies By Jake client, gym mirror progress photo" width="1054" height="1600" loading="lazy" decoding="async"/>
+      </picture>
+      <picture>
+        <source srcset="images/transformations/loren-2.webp" type="image/webp"/>
+        <img src="images/transformations/loren-2.jpg" alt="Bodies By Jake client, gym mirror progress photo flexing" width="1213" height="1600" loading="lazy" decoding="async" style="object-position:72% center"/>
+      </picture>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-credit">★★★★★ Google review</p>
+        <span class="transform-tag transform-tag--quote">“I am where I am today because of him.”</span>
+      </div>
+    </div>
+    <div class="transform-card">
+      <picture>
+        <source srcset="images/transformations/IMG_3704.webp" type="image/webp"/>
+        <img src="images/transformations/IMG_3704.jpg" alt="San Antonio personal training client transformation: 35 lbs lost, 17% body fat reduction" width="1280" height="1600" loading="lazy" decoding="async"/>
+      </picture>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-stat">35 lbs Lost · 17% BF Reduction</p>
+        <p class="transform-credit">★★★★★ Google review</p>
+        <span class="transform-tag transform-tag--quote">“Working with him has made a huge difference.”</span>
+      </div>
+    </div>
+    <div class="transform-card">
+      <picture>
+        <source srcset="images/transformations/IMG_7355.webp" type="image/webp"/>
+        <img src="images/transformations/IMG_7355.jpg" alt="Personal training client before and after: 35+ lbs fat lost, 10 lbs muscle gained" width="1600" height="1600" loading="lazy" decoding="async"/>
+      </picture>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-stat">35+ lbs Fat Lost · 10 lbs Muscle Gained</p>
+        <p class="transform-credit">★★★★★ Google review</p>
+        <span class="transform-tag transform-tag--quote">“Don't be your own cage you use to limit yourself.”</span>
+      </div>
+    </div>
+    <div class="transform-card">
+      <picture>
+        <source srcset="images/transformations/IMG_7357.webp" type="image/webp"/>
+        <img src="images/transformations/IMG_7357.jpg" alt="Female client full body recomposition with San Antonio personal trainer Jake" width="1600" height="1600" loading="lazy" decoding="async"/>
+      </picture>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-stat">Full Body Recomposition</p>
+        <p class="transform-credit">★★★★★ Google review</p>
+        <span class="transform-tag transform-tag--quote">“Jake is hands down the best trainer I've worked with.”</span>
+      </div>
+    </div>
+    <div class="transform-card">
+      <picture>
+        <source srcset="images/transformations/IMG_7362.webp" type="image/webp"/>
+        <img src="images/transformations/IMG_7362.jpg" alt="Client lifestyle recomposition transformation with Bodies By Jake" width="1600" height="1600" loading="lazy" decoding="async" style="object-position:56% center"/>
+      </picture>
+      <div class="transform-overlay"><span class="transform-tag">Body Recomposition · Lifestyle</span></div>
+    </div>
+    <div class="transform-card">
+      <picture>
+        <source srcset="images/transformations/890794E6-8F73-49E6-A0D2-338FABA71C6D.webp" type="image/webp"/>
+        <img src="images/transformations/890794E6-8F73-49E6-A0D2-338FABA71C6D.jpg" alt="Body recomposition client before and after: 25.9% to 16.8% body fat" width="900" height="1600" loading="lazy" decoding="async" style="object-position:center top"/>
+      </picture>
+      <div class="transform-overlay"><span class="transform-tag">25.9% → 16.8% Body Fat</span></div>
+    </div>
+    <div class="transform-card">
+      <picture>
+        <source srcset="images/transformations/IMG_8190.webp" type="image/webp"/>
+        <img src="images/transformations/IMG_8190.jpg" alt="Senior personal training client in San Antonio: muscle built, improved mobility and function" width="1600" height="1600" loading="lazy" decoding="async"/>
+      </picture>
+      <div class="transform-overlay transform-overlay--story">
+        <p class="transform-stat">Muscle Built · Improved Mobility & Function</p>
+        <p class="transform-credit">★★★★★ Google review</p>
+        <span class="transform-tag transform-tag--quote">“My back pain is completely gone.”</span>
+      </div>
+    </div>
+    <div class="transform-card">
+      <picture>
+        <source srcset="images/transformations/IMG_8189.webp" type="image/webp"/>
+        <img src="images/transformations/IMG_8189.jpg" alt="Fat loss transformation, 60 lbs lost with personal training in San Antonio" width="1600" height="1600" loading="lazy" decoding="async"/>
+      </picture>
+      <div class="transform-overlay"><span class="transform-tag">Fat Loss · 60 lbs Lost · 10 lbs Muscle Gained</span></div>
+    </div>
+    <div class="transform-card" style="background:var(--card); display:flex; align-items:center; justify-content:center; padding:1.75rem;">
+      <div style="text-align:center;">
+        <p style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--gold); letter-spacing:0.05em; line-height:1.1; margin-bottom:1rem;">Your Story<br>Goes Here</p>
+        <a href="#consult" class="btn-primary" style="font-size:0.72rem;">Start Your Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- GOOGLE REVIEWS -->
 <section id="reviews" class="google-reviews-section" aria-labelledby="reviews-heading">
   <p class="section-eyebrow fade-up">In their words</p>
@@ -1293,11 +1399,7 @@
     </div>
   </div>
 
-  <div class="gr-carousel fade-up">
-    <button type="button" class="gr-nav" data-dir="prev" aria-label="Show previous reviews">
-      <span aria-hidden="true">‹</span>
-    </button>
-    <div class="gr-track" role="list" tabindex="0" aria-label="Client Google reviews">
+  <div class="gr-grid fade-up" role="list" aria-label="Client Google reviews">
       <article class="gr-card" role="listitem">
         <p class="gr-card-stars" aria-label="5 out of 5 stars">★★★★★</p>
         <blockquote class="gr-quote">
@@ -1322,6 +1424,13 @@
         <button type="button" class="gr-read-more" hidden aria-expanded="false">Read more</button>
         <p class="gr-author">Loren</p>
       </article>
+  </div>
+  <details class="gr-all fade-up">
+    <summary class="gr-expand" aria-expanded="false" aria-controls="gr-more">
+      <span class="gr-expand-closed">Read all 9 reviews</span>
+      <span class="gr-expand-open">Show fewer reviews</span>
+    </summary>
+    <div class="gr-grid" id="gr-more" role="list" aria-label="More client Google reviews">
       <article class="gr-card" role="listitem">
         <p class="gr-card-stars" aria-label="5 out of 5 stars">★★★★★</p>
         <blockquote class="gr-quote">
@@ -1371,10 +1480,7 @@
         <p class="gr-author">Chris G.</p>
       </article>
     </div>
-    <button type="button" class="gr-nav" data-dir="next" aria-label="Show next reviews">
-      <span aria-hidden="true">›</span>
-    </button>
-  </div>
+  </details>
 </section>
 
 <div class="divider"></div>
@@ -1613,108 +1719,6 @@
 
 <div class="divider"></div>
 
-<!-- TRANSFORMATIONS -->
-<section id="transformations" style="background: var(--black);">
-  <div class="transforms-intro fade-up">
-    <div>
-      <p class="section-eyebrow">Real People. Real Results.</p>
-      <h2 class="section-title" style="margin-bottom:0;">Client Transformations</h2>
-    </div>
-    <p style="color:var(--muted); font-size:0.85rem; max-width:320px; line-height:1.7;">
-      Every client started where you are. What changed was the right guidance, the right plan, and genuine accountability.
-    </p>
-  </div>
-  <div class="transforms-grid fade-up">
-    <div class="transform-card transform-card--pair">
-      <picture>
-        <source srcset="images/transformations/loren-1.webp" type="image/webp"/>
-        <img src="images/transformations/loren-1.jpg" alt="Bodies By Jake client, gym mirror progress photo" width="1054" height="1600" loading="lazy" decoding="async"/>
-      </picture>
-      <picture>
-        <source srcset="images/transformations/loren-2.webp" type="image/webp"/>
-        <img src="images/transformations/loren-2.jpg" alt="Bodies By Jake client, gym mirror progress photo flexing" width="1213" height="1600" loading="lazy" decoding="async" style="object-position:72% center"/>
-      </picture>
-      <div class="transform-overlay transform-overlay--story">
-        <p class="transform-credit">★★★★★ Google review</p>
-        <span class="transform-tag transform-tag--quote">“I am where I am today because of him.”</span>
-      </div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/IMG_3704.webp" type="image/webp"/>
-        <img src="images/transformations/IMG_3704.jpg" alt="San Antonio personal training client transformation: 35 lbs lost, 17% body fat reduction" width="1280" height="1600" loading="lazy" decoding="async"/>
-      </picture>
-      <div class="transform-overlay transform-overlay--story">
-        <p class="transform-stat">35 lbs Lost · 17% BF Reduction</p>
-        <p class="transform-credit">★★★★★ Google review</p>
-        <span class="transform-tag transform-tag--quote">“Working with him has made a huge difference.”</span>
-      </div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/IMG_7355.webp" type="image/webp"/>
-        <img src="images/transformations/IMG_7355.jpg" alt="Personal training client before and after: 35+ lbs fat lost, 10 lbs muscle gained" width="1600" height="1600" loading="lazy" decoding="async"/>
-      </picture>
-      <div class="transform-overlay transform-overlay--story">
-        <p class="transform-stat">35+ lbs Fat Lost · 10 lbs Muscle Gained</p>
-        <p class="transform-credit">★★★★★ Google review</p>
-        <span class="transform-tag transform-tag--quote">“Don't be your own cage you use to limit yourself.”</span>
-      </div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/IMG_7357.webp" type="image/webp"/>
-        <img src="images/transformations/IMG_7357.jpg" alt="Female client full body recomposition with San Antonio personal trainer Jake" width="1600" height="1600" loading="lazy" decoding="async"/>
-      </picture>
-      <div class="transform-overlay transform-overlay--story">
-        <p class="transform-stat">Full Body Recomposition</p>
-        <p class="transform-credit">★★★★★ Google review</p>
-        <span class="transform-tag transform-tag--quote">“Jake is hands down the best trainer I've worked with.”</span>
-      </div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/IMG_7362.webp" type="image/webp"/>
-        <img src="images/transformations/IMG_7362.jpg" alt="Client lifestyle recomposition transformation with Bodies By Jake" width="1600" height="1600" loading="lazy" decoding="async" style="object-position:56% center"/>
-      </picture>
-      <div class="transform-overlay"><span class="transform-tag">Body Recomposition · Lifestyle</span></div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/890794E6-8F73-49E6-A0D2-338FABA71C6D.webp" type="image/webp"/>
-        <img src="images/transformations/890794E6-8F73-49E6-A0D2-338FABA71C6D.jpg" alt="Body recomposition client before and after: 25.9% to 16.8% body fat" width="900" height="1600" loading="lazy" decoding="async" style="object-position:center top"/>
-      </picture>
-      <div class="transform-overlay"><span class="transform-tag">25.9% → 16.8% Body Fat</span></div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/IMG_8190.webp" type="image/webp"/>
-        <img src="images/transformations/IMG_8190.jpg" alt="Senior personal training client in San Antonio: muscle built, improved mobility and function" width="1600" height="1600" loading="lazy" decoding="async"/>
-      </picture>
-      <div class="transform-overlay transform-overlay--story">
-        <p class="transform-stat">Muscle Built · Improved Mobility & Function</p>
-        <p class="transform-credit">★★★★★ Google review</p>
-        <span class="transform-tag transform-tag--quote">“My back pain is completely gone.”</span>
-      </div>
-    </div>
-    <div class="transform-card">
-      <picture>
-        <source srcset="images/transformations/IMG_8189.webp" type="image/webp"/>
-        <img src="images/transformations/IMG_8189.jpg" alt="Fat loss transformation, 60 lbs lost with personal training in San Antonio" width="1600" height="1600" loading="lazy" decoding="async"/>
-      </picture>
-      <div class="transform-overlay"><span class="transform-tag">Fat Loss · 60 lbs Lost · 10 lbs Muscle Gained</span></div>
-    </div>
-    <div class="transform-card" style="background:var(--card); display:flex; align-items:center; justify-content:center; padding:1.75rem;">
-      <div style="text-align:center;">
-        <p style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--gold); letter-spacing:0.05em; line-height:1.1; margin-bottom:1rem;">Your Story<br>Goes Here</p>
-        <a href="#consult" class="btn-primary" style="font-size:0.72rem;">Start Your Story</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
 <!-- PHILOSOPHY -->
 <section id="philosophy">
   <p class="section-eyebrow fade-up">How We Think</p>
@@ -1754,56 +1758,29 @@
   <h2 class="section-title fade-up">Frequently Asked</h2>
   <p class="section-body fade-up">The things people always ask before reaching out — answered honestly.</p>
   <div class="faq-list fade-up">
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
+    <details class="faq-item">
+      <summary class="faq-q">
         Do I need to already be in shape to work with you?
         <span class="faq-arrow">↓</span>
-      </button>
+      </summary>
       <div class="faq-a">Not at all. Some of my best transformations started with clients who had never set foot in a gym. The assessment is designed to meet you exactly where you are — no judgment, no assumptions. The only requirement is that you're ready to be consistent.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
+    </details>
+    <details class="faq-item">
+      <summary class="faq-q">
         What's the difference between in-person and online coaching?
         <span class="faq-arrow">↓</span>
-      </button>
+      </summary>
       <div class="faq-a">In-person training is hands-on — we train together, I correct your form in real time, and we use my equipment including the InBody scanner for monthly check-ins. Online coaching gives you a fully custom program, nutrition support, regular check-ins, and direct access to me via in-app messaging, in three memberships: Foundation, Growth, and Elite. Both get you the same level of personal attention. The difference is location and format.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
+    </details>
+    <details class="faq-item">
+      <summary class="faq-q">
         What does the free fitness assessment actually include?
         <span class="faq-arrow">↓</span>
-      </button>
+      </summary>
       <div class="faq-a">It's a full hour with me. We run an InBody body composition scan so you know your exact body fat percentage, lean muscle mass, and metabolic data — and you keep those results. We go through a movement and strength screen, review your nutrition habits, and map out your goals with a realistic timeline. You leave with real data and a clear direction. No sales pitch, no pressure.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        How is this different from just using a fitness app?
-        <span class="faq-arrow">↓</span>
-      </button>
-      <div class="faq-a">Apps give you programs built for someone else. I build yours around your body, your movement patterns, your schedule, and your life. I also teach you the why behind everything — so eventually you understand fitness well enough that you don't need to rely on anyone, including me. That's the goal.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        How long before I start seeing results?
-        <span class="faq-arrow">↓</span>
-      </button>
-      <div class="faq-a">Most clients notice changes in energy, sleep, and how they feel within the first 2–3 weeks. Visible physical changes typically show up between weeks 4–8 depending on consistency, starting point, and goal. I won't promise a timeline that isn't realistic — but I will tell you that the clients who follow the plan and check in consistently always get there.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        Do you offer nutrition coaching separately from training?
-        <span class="faq-arrow">↓</span>
-      </button>
-      <div class="faq-a">Yes. Nutrition coaching is available as a standalone service. As a Sports Nutrition Specialist, I build sustainable plans around your lifestyle — not restrictive diets that fall apart after two weeks. If you're already training somewhere else but need help with your nutrition, I can work with you on that alone.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        Where are you located?
-        <span class="faq-arrow">↓</span>
-      </button>
-      <div class="faq-a">I'm based in San Antonio, Texas. In-person training and assessments are available at <strong style="color:var(--white);">9100 Wurzbach Rd, San Antonio, TX 78240</strong>. Online coaching is available to clients anywhere in the world.</div>
-    </div>
+    </details>
   </div>
+  <p class="faq-more fade-up"><a class="btn-ghost" href="/faq.html">See all FAQs</a></p>
 </section>
 
 <div class="divider"></div>
@@ -2073,38 +2050,42 @@
   }
 
   (function () {
-    const track = document.querySelector('.gr-track');
-    if (!track) return;
-    const amount = () => {
-      const card = track.querySelector('.gr-card');
-      if (!card) return 320;
-      const styles = getComputedStyle(track);
-      const gap = parseFloat(styles.columnGap || styles.gap) || 16;
-      return card.getBoundingClientRect().width + gap;
-    };
-    track.querySelectorAll('.gr-card').forEach((card) => {
-      const quote = card.querySelector('.gr-quote-text');
-      const btn = card.querySelector('.gr-read-more');
-      if (!quote || !btn) return;
-      if (quote.scrollHeight > quote.clientHeight + 2) {
-        btn.hidden = false;
+    function bindReadMore(root) {
+      (root || document).querySelectorAll('.gr-card').forEach((card) => {
+        const quote = card.querySelector('.gr-quote-text');
+        const btn = card.querySelector('.gr-read-more');
+        if (!quote || !btn) return;
+        if (quote.scrollHeight > quote.clientHeight + 2) btn.hidden = false;
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
         btn.addEventListener('click', () => {
           const open = quote.classList.toggle('is-expanded');
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
           btn.textContent = open ? 'Read less' : 'Read more';
         });
-      }
-    });
-    document.querySelectorAll('.gr-nav').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const dir = btn.getAttribute('data-dir') === 'next' ? 1 : -1;
-        track.scrollBy({ left: dir * amount(), behavior: 'smooth' });
       });
-    });
-    track.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    }
+    function measure() { bindReadMore(document); }
+    measure();
+    window.addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+    const details = document.querySelector('.gr-all');
+    const summary = details && details.querySelector('summary.gr-expand');
+    if (!details || !summary) return;
+    summary.addEventListener('click', (e) => {
       e.preventDefault();
-      track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * amount(), behavior: 'smooth' });
+      const y = window.scrollY;
+      const next = !details.open;
+      details.open = next;
+      summary.setAttribute('aria-expanded', next ? 'true' : 'false');
+      const restore = () => window.scrollTo(0, y);
+      restore();
+      requestAnimationFrame(restore);
+    });
+    details.addEventListener('toggle', () => {
+      summary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
+      if (details.open) requestAnimationFrame(() => bindReadMore(details));
     });
   })();
 
