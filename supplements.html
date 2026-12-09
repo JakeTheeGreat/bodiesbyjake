@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>What I Actually Use | Bodies By Jake</title>
-<meta name="description" content="The supplements I use myself and recommend to clients. Available locally in San Antonio."/>
+<meta name="description" content="Four GNC products Jacob takes, plus a way to request anything else GNC carries. No checkout on this page."/>
 <!-- Hidden draft. Not linked from the nav, footer, or sitemap. No canonical: this page must not point at the homepage. -->
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -71,74 +71,70 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:3rem 5v
 @media (max-width:345px){.nav-logo{font-size:1rem;letter-spacing:.08em}.nav-cta{padding:8px 10px;font-size:.6rem;letter-spacing:.05em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.urgency-dot{animation:none}}
 
-/* Supplement shelf. Product classes below are what the commented blocks use. */
-.shelf{padding:64px 5vw 88px}
-.shelf-inner{max-width:1040px;display:flex;flex-direction:column;gap:1.15rem}
-section.supp-card{padding:1.55rem 1.6rem 1.4rem;background:var(--card);border:1px solid var(--border);position:relative}
-section.supp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),transparent 80%)}
-section.supp-card-stack{outline:1px solid var(--gold);outline-offset:-1px}
-section.supp-card-stack::before{background:var(--gold)}
-.supp-head{display:grid;grid-template-columns:2.4rem minmax(0,1fr);column-gap:.75rem;align-items:baseline;margin-bottom:1.15rem}
-.supp-index{grid-row:1 / span 2;align-self:start;padding-top:.35rem;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.16em;color:var(--gold);margin:0}
-.supp-card h2,.supp-titleline{grid-column:2}
-.supp-card h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,3vw,2.75rem);line-height:.95;letter-spacing:.03em;font-weight:400;color:var(--white);text-wrap:balance}
-.supp-titleline{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .75rem}
-.supp-titleline .badge{margin-bottom:0}
-.supp-desc{grid-column:2;margin-top:.4rem;color:var(--muted);font-size:.95rem;line-height:1.5}
-.product-slot{min-width:0}
-.product-placeholder,.product-slot>.product{display:grid;grid-template-columns:168px minmax(0,1fr);gap:1.15rem 1.5rem;align-items:center;background:var(--black);border:1px solid var(--border);padding:1rem;min-width:0}
-.product-slot>.product-placeholder{grid-template-columns:168px minmax(0,1fr) auto}
-.product-slot>.product-placeholder .product-details{display:contents}
-.product-slot>.product-placeholder .btn-soon{margin-top:0}
-.product-image-slot,.product-image{width:168px;height:168px;max-width:100%;aspect-ratio:1;display:block;object-fit:cover;min-width:0;flex:0 0 auto}
-.product-image{background:var(--dark);border:0}
-.product-image-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;padding:.75rem;color:var(--gold-lt);background:radial-gradient(ellipse 80% 70% at 50% 42%,rgba(201,168,76,.16),transparent 70%),var(--dark);border:1px dashed rgba(201,168,76,.5)}
-.slot-mark{color:var(--gold);font-size:.8rem;line-height:1}
-.slot-label{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.14em;line-height:1;text-transform:uppercase}
-.product-name{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.05em;font-weight:400;color:var(--white);line-height:1}
-.product-size{margin-top:.35rem;color:var(--muted);font-size:.85rem;line-height:1.45}
-.product-price{margin-top:.45rem;font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);letter-spacing:.04em;line-height:1}
-.coach-note{margin-top:.15rem;color:var(--muted);font-size:.95rem;line-height:1.65;max-width:46ch}
-.coach-note-kicker{display:block;margin-bottom:.15rem;font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--gold-lt);letter-spacing:.01em}
-.product .btn-primary{margin-top:1.05rem;padding:12px 22px;font-size:.72rem}
-.btn-soon{appearance:none;-webkit-appearance:none;margin-top:1.05rem;min-height:44px;padding:12px 22px;font-family:'Inter',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt);-webkit-text-fill-color:var(--gold-lt);background:transparent;border:1px solid var(--gold-dk);cursor:not-allowed}
-.btn-soon:disabled{opacity:1}
-.stack,.stack-placeholder{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;min-width:0}
-.stack .product,.stack-placeholder .product-placeholder{display:flex;flex-direction:column;align-items:stretch;gap:.85rem;grid-template-columns:none;height:100%;min-width:0}
-.stack .product-image,.stack-placeholder .product-image-slot{width:100%;height:200px;max-width:100%;max-height:200px;aspect-ratio:auto}
-.stack .product .product-details{display:block}
-.stack-actions{margin-top:.95rem}
-.stack-actions .btn-soon{margin-top:0}
-section.order-strip{background:var(--dark)}
-.order-inner{max-width:1040px}
-.order-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.25rem;border-top:1px solid var(--border)}
-.order-item{padding:1.35rem 1.5rem 0 0;border-top:2px solid var(--gold);margin-top:-1px}
-.order-item+.order-item{padding-left:1.5rem;border-left:1px solid var(--border)}
-.order-item dt{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.04em;font-weight:400;color:var(--white);line-height:1.05;margin-bottom:.55rem}
+
+.hero h1{text-wrap:balance}
+.shelf,.catalog{padding:56px 5vw}
+.shelf-inner,.catalog-inner,.order-inner{max-width:1040px}
+.take-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.take-card{background:var(--card);border:1px solid var(--border);padding:1rem;display:flex;flex-direction:column;gap:.85rem;min-width:0;position:relative}
+.take-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),transparent 80%)}
+.take-photo{background:var(--white);aspect-ratio:1;display:grid;place-items:center}
+.take-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.take-brand{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.take-card h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.7rem,4vw,2.15rem);line-height:.95;letter-spacing:.03em;font-weight:400;color:var(--white);text-wrap:balance}
+.take-meta{margin-top:.45rem;color:var(--muted);font-size:.92rem;line-height:1.5}
+.take-price{margin-top:.65rem;font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-lt);font-size:1.05rem}
+.take-note{margin-top:.7rem;color:var(--muted);font-size:.95rem;line-height:1.6}
+.take-note-kicker{display:block;margin-bottom:.15rem;font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-lt);font-size:1.02rem}
+.take-card .btn-primary{margin-top:auto;min-height:44px;padding:12px 18px;font-size:.72rem;text-align:center}
+.catalog{background:var(--dark)}
+.catalog h2{max-width:16ch}
+.catalog-lead{color:var(--muted);max-width:40rem;line-height:1.7;margin-bottom:1.25rem}
+.browse-note{margin-top:.85rem;max-width:36rem;color:var(--white);font-size:.95rem;line-height:1.6}
+.process-note{margin:1.5rem 0 0;max-width:40rem;color:var(--muted);font-size:.95rem;line-height:1.7}
+.request-form{margin-top:1.75rem;max-width:640px}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:1.1rem}
+.form-field label,.choice-legend{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.form-field input,.form-field textarea{background:var(--card);border:1px solid var(--border);color:var(--white);padding:14px 16px;font-family:'Inter',sans-serif;font-size:1rem;font-weight:300;width:100%;min-height:48px}
+.form-field textarea{min-height:96px;resize:vertical}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--gold)}
+.choices{border:0;padding:0;margin:0 0 1.1rem;display:flex;flex-direction:column;gap:.6rem}
+.choice{display:flex;gap:.75rem;align-items:flex-start;background:var(--card);border:1px solid var(--border);padding:.9rem 1rem;cursor:pointer;color:var(--white);font-size:.95rem;line-height:1.45}
+.choice input{margin-top:.2rem;accent-color:var(--gold);width:1.05rem;height:1.05rem;flex-shrink:0}
+.choice:has(input:checked){border-color:var(--gold)}
+.choice:focus-within{outline:2px solid var(--gold-lt);outline-offset:2px}
+.form-submit{width:100%;background:var(--gold);color:var(--black);border:none;padding:16px;min-height:48px;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.form-submit:hover{background:var(--gold-lt)}
+.form-submit:disabled{cursor:wait;opacity:1}
+.form-actions{display:flex;flex-direction:column;gap:.75rem;align-items:flex-start}
+.text-jake{font-size:.9rem}
+.request-status{min-height:1.4em;margin-top:.75rem;color:var(--gold-lt);font-size:.9rem}
+.request-success{margin-top:1.5rem;padding:1.5rem;background:var(--card);border:1px solid var(--gold)}
+.request-success h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;color:var(--gold);font-weight:400;margin-bottom:.4rem}
+.request-success p{color:var(--muted);line-height:1.7}
+section.order-strip{background:var(--black);padding:64px 5vw}
+.order-grid{display:grid;grid-template-columns:1fr;gap:1.15rem;margin-top:.25rem}
+.order-item{padding:0 0 1rem;border-top:2px solid var(--gold)}
+.order-item dt{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.04em;font-weight:400;color:var(--white);line-height:1.05;margin:.7rem 0 .4rem}
 .order-item dd{color:var(--muted);font-size:.95rem;line-height:1.6}
 .footer-disclaimer{background:var(--dark);border-top:1px solid var(--border);padding:1.4rem 5vw 0}
 .footer-disclaimer p{max-width:46rem;padding-bottom:1.3rem;border-bottom:1px solid var(--border);font-size:.84rem;line-height:1.7;color:#a3a3a3}
 footer.site-footer{border-top:none}
-@media (max-width:900px){
-  .stack,.stack-placeholder{grid-template-columns:1fr}
-  .order-grid{grid-template-columns:1fr;gap:1.35rem;border-top:none}
-  .order-item,.order-item+.order-item{padding:0 0 1.15rem;border-left:none;border-top:2px solid var(--gold);margin-top:0}
-  .order-item:last-child{padding-bottom:0}
+@media (min-width:700px){
+  .form-actions{flex-direction:row;align-items:center;justify-content:space-between}
+  .form-submit{width:auto;min-width:220px}
+  .take-card .btn-primary{align-self:flex-start}
 }
-@media (max-width:700px){
-  .product-placeholder,.product-slot>.product,.product-slot>.product-placeholder{grid-template-columns:1fr;justify-items:stretch}
-  .product-slot>.product-placeholder .product-details{display:flex;flex-direction:column;align-items:stretch;gap:.85rem}
-  .product-slot>.product-placeholder .product-image-slot,.product-slot>.product>.product-image{width:min(100%,200px);height:200px;justify-self:start}
-  .stack .product-image,.stack-placeholder .product-image-slot{width:100%;height:168px;max-height:168px;justify-self:stretch}
+@media (min-width:800px){
+  .take-grid{grid-template-columns:1fr 1fr;gap:1.15rem}
+  .order-grid{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border);gap:0}
+  .order-item{padding:1.2rem 1.35rem 0 0;margin-top:-1px}
+  .order-item+.order-item{padding-left:1.35rem;border-left:1px solid var(--border)}
 }
-@media (max-width:560px){
-  .shelf{padding:40px 5vw 56px}
-  section.supp-card{padding:1.3rem 1.1rem 1.2rem}
-  .btn-soon,.product .btn-primary{width:100%;text-align:center}
-  section.order-strip{padding:56px 5vw}
-  .hero{padding-bottom:48px}
-  .hero-sub{margin-top:1.35rem}
+@media (min-width:1100px){
+  .shelf,.catalog,section.order-strip{padding-top:80px;padding-bottom:88px}
 }
+
 </style>
 </head>
 <body>
@@ -178,268 +174,149 @@ footer.site-footer{border-top:none}
 <header class="hero">
   <p class="hero-eyebrow">Coach-Approved Supplements</p>
   <h1>What I <em>Actually</em> Use</h1>
-  <!--
-    PLACEHOLDER SUBLINE: Jacob, edit the sentence in the paragraph below.
-    The supplements I use myself and recommend to clients. Available locally in San Antonio.
-  -->
-  <p class="hero-sub">The supplements I use myself and recommend to clients. Available locally in San Antonio.</p>
+  <p class="hero-sub">Four products I take, from their GNC pages. Request one below, or send me anything else they carry.</p>
 </header>
 
 <div class="divider"></div>
 
-<div class="shelf">
+<section class="shelf" aria-labelledby="take-heading">
   <div class="shelf-inner">
+    <p class="section-eyebrow">From GNC</p>
+    <h2 class="section-title" id="take-heading">What I Take</h2>
+    <!--
+      Facts below are the product name, brand, size, flavor, and package photo from each GNC item page.
+      Retail prices are not shown. Coach notes are placeholders.
+      967162 PMD Ultra Pump Fuel Insanity, Strawberry Slam, 30 servings, 2.1 lb.
+      967134 PMD Inferno Stack, Arsenal X Inferno and Omega Cuts Elite. No capsule count was listed.
+      450060 GNC AMP New Wheybolic, Chocolate Fudge, 13 servings, 29.7 oz.
+      759055 GNC AMP Creabolic, Unflavored, 30 servings, 11.7 oz.
+    -->
+    <div class="take-grid">
 
-    <section class="supp-card" id="pre-workout" aria-labelledby="pre-workout-title">
-      <div class="supp-head">
-        <p class="supp-index">01</p>
-        <h2 id="pre-workout-title">Pre-Workout</h2>
-        <p class="supp-desc">A supplement taken before a workout.</p>
-      </div>
-      <div class="product-slot">
-        <!--
-          PRODUCT BLOCK: Pre-Workout
-          One product. Fields: image (src and alt), name, size/count, price, coach note, buy link.
-          To publish: delete the product-placeholder div below, then uncomment this article and replace every ALL_CAPS field.
-          <article class="product">
-            <img class="product-image" src="IMAGE_SRC" alt="IMAGE_ALT" width="800" height="800">
-            <div class="product-details">
-              <h3 class="product-name">PRODUCT_NAME</h3>
-              <p class="product-size">SIZE_OR_COUNT</p>
-              <p class="product-price"><span class="sr-only">Price </span>PRICE</p>
-              <p class="coach-note">
-                <span class="coach-note-kicker">Why I use it</span>
-                COACH_NOTE
-              </p>
-              <a class="btn-primary" href="BUY_LINK">Buy</a>
-            </div>
-          </article>
-        -->
-        <div class="product-placeholder">
-          <div class="product-image-slot" aria-hidden="true">
-            <span class="slot-mark">◈</span>
-            <span class="slot-label">Coming soon</span>
-          </div>
-          <div class="product-details">
-            <p class="sr-only">Coming soon</p>
-            <p class="coach-note">
-              <span class="coach-note-kicker">Why I use it</span>
-              Coach note coming soon
-            </p>
-            <button class="btn-soon" type="button" disabled aria-label="Coming soon: Pre-Workout">Coming soon</button>
-          </div>
+      <article class="take-card" id="pump-fuel">
+        <div class="take-photo">
+          <img src="images/supplements/pmd-ultra-pump-fuel-insanity-strawberry-slam.jpg" width="1200" height="1200" alt="PMD Ultra Pump Fuel Insanity tub, Strawberry Slam, 30 servings">
         </div>
-      </div>
-    </section>
+        <div class="take-copy">
+          <p class="take-brand">PMD</p>
+          <h3>Ultra Pump Fuel® Insanity</h3>
+          <p class="take-meta">Strawberry Slam · 30 servings · 2.1 lb (960 g)</p>
+          <p class="take-price">Price coming soon</p>
+          <p class="take-note">
+            <span class="take-note-kicker">Why I take it</span>
+            Jake's note coming soon
+          </p>
+        </div>
+        <a class="btn-primary" href="#request" data-product="PMD Ultra Pump Fuel Insanity, Strawberry Slam, 30 servings" aria-label="Request this: PMD Ultra Pump Fuel Insanity, Strawberry Slam">Request this</a>
+      </article>
 
-    <section class="supp-card" id="creatine" aria-labelledby="creatine-title">
-      <div class="supp-head">
-        <p class="supp-index">02</p>
-        <h2 id="creatine-title">Creatine</h2>
-        <p class="supp-desc">Creatine powder, measured by the scoop.</p>
-      </div>
-      <div class="product-slot">
-        <!--
-          PRODUCT BLOCK: Creatine
-          One product. Fields: image (src and alt), name, size/count, price, coach note, buy link.
-          To publish: delete the product-placeholder div below, then uncomment this article and replace every ALL_CAPS field.
-          <article class="product">
-            <img class="product-image" src="IMAGE_SRC" alt="IMAGE_ALT" width="800" height="800">
-            <div class="product-details">
-              <h3 class="product-name">PRODUCT_NAME</h3>
-              <p class="product-size">SIZE_OR_COUNT</p>
-              <p class="product-price"><span class="sr-only">Price </span>PRICE</p>
-              <p class="coach-note">
-                <span class="coach-note-kicker">Why I use it</span>
-                COACH_NOTE
-              </p>
-              <a class="btn-primary" href="BUY_LINK">Buy</a>
-            </div>
-          </article>
-        -->
-        <div class="product-placeholder">
-          <div class="product-image-slot" aria-hidden="true">
-            <span class="slot-mark">◈</span>
-            <span class="slot-label">Coming soon</span>
-          </div>
-          <div class="product-details">
-            <p class="sr-only">Coming soon</p>
-            <p class="coach-note">
-              <span class="coach-note-kicker">Why I use it</span>
-              Coach note coming soon
-            </p>
-            <button class="btn-soon" type="button" disabled aria-label="Coming soon: Creatine">Coming soon</button>
-          </div>
+      <article class="take-card" id="inferno-stack">
+        <div class="take-photo">
+          <img src="images/supplements/pmd-inferno-stack.jpg" width="1200" height="1200" alt="PMD Six Week Inferno Stack box, Arsenal X Inferno and Omega Cuts Elite" loading="lazy">
         </div>
-      </div>
-    </section>
+        <div class="take-copy">
+          <p class="take-brand">PMD</p>
+          <h3>Inferno Stack</h3>
+          <p class="take-meta">Arsenal X Inferno &amp; Omega Cuts Elite · Six Week Inferno Stack</p>
+          <p class="take-price">Price coming soon</p>
+          <p class="take-note">
+            <span class="take-note-kicker">Why I take it</span>
+            Jake's note coming soon
+          </p>
+        </div>
+        <a class="btn-primary" href="#request" data-product="PMD Inferno Stack, Arsenal X Inferno and Omega Cuts Elite" aria-label="Request this: PMD Inferno Stack">Request this</a>
+      </article>
 
-    <section class="supp-card" id="protein" aria-labelledby="protein-title">
-      <div class="supp-head">
-        <p class="supp-index">03</p>
-        <h2 id="protein-title">Protein</h2>
-        <p class="supp-desc">A protein powder mixed into a drink.</p>
-      </div>
-      <div class="product-slot">
-        <!--
-          PRODUCT BLOCK: Protein
-          One product. Fields: image (src and alt), name, size/count, price, coach note, buy link.
-          To publish: delete the product-placeholder div below, then uncomment this article and replace every ALL_CAPS field.
-          <article class="product">
-            <img class="product-image" src="IMAGE_SRC" alt="IMAGE_ALT" width="800" height="800">
-            <div class="product-details">
-              <h3 class="product-name">PRODUCT_NAME</h3>
-              <p class="product-size">SIZE_OR_COUNT</p>
-              <p class="product-price"><span class="sr-only">Price </span>PRICE</p>
-              <p class="coach-note">
-                <span class="coach-note-kicker">Why I use it</span>
-                COACH_NOTE
-              </p>
-              <a class="btn-primary" href="BUY_LINK">Buy</a>
-            </div>
-          </article>
-        -->
-        <div class="product-placeholder">
-          <div class="product-image-slot" aria-hidden="true">
-            <span class="slot-mark">◈</span>
-            <span class="slot-label">Coming soon</span>
-          </div>
-          <div class="product-details">
-            <p class="sr-only">Coming soon</p>
-            <p class="coach-note">
-              <span class="coach-note-kicker">Why I use it</span>
-              Coach note coming soon
-            </p>
-            <button class="btn-soon" type="button" disabled aria-label="Coming soon: Protein">Coming soon</button>
-          </div>
+      <article class="take-card" id="wheybolic">
+        <div class="take-photo">
+          <img src="images/supplements/gnc-amp-wheybolic-chocolate-fudge.jpg" width="1200" height="1200" alt="GNC AMP Wheybolic Original tub, Chocolate Fudge, 13 servings" loading="lazy">
         </div>
-      </div>
-    </section>
+        <div class="take-copy">
+          <p class="take-brand">GNC AMP</p>
+          <h3>New Wheybolic</h3>
+          <p class="take-meta">Chocolate Fudge · 13 servings, 2 scoops each · 29.7 oz (841.6 g)</p>
+          <p class="take-price">Price coming soon</p>
+          <p class="take-note">
+            <span class="take-note-kicker">Why I take it</span>
+            Jake's note coming soon
+          </p>
+        </div>
+        <a class="btn-primary" href="#request" data-product="GNC AMP New Wheybolic, Chocolate Fudge, 13 servings" aria-label="Request this: GNC AMP New Wheybolic, Chocolate Fudge">Request this</a>
+      </article>
 
-    <section class="supp-card supp-card-stack" id="cut-stack" aria-labelledby="cut-stack-title">
-      <div class="supp-head">
-        <p class="supp-index">04</p>
-        <div class="supp-titleline">
-          <h2 id="cut-stack-title">Cut Stack (Fat Loss)</h2>
-          <span class="badge">Stack</span>
+      <article class="take-card" id="creabolic">
+        <div class="take-photo">
+          <img src="images/supplements/gnc-amp-creabolic-unflavored.jpg" width="1200" height="1200" alt="GNC AMP Creabolic tub, unflavored, 30 servings" loading="lazy">
         </div>
-        <p class="supp-desc">Two supplements offered as one bundle.</p>
-      </div>
-      <div class="product-slot">
-        <!--
-          STACK BLOCK: Cut Stack (Fat Loss)
-          Two products shown together as one bundle. Each product has: image (src and alt), name, size/count, price, coach note, buy link.
-          To publish: delete the stack-placeholder div and the stack-actions div below, then uncomment this stack and replace every ALL_CAPS field.
-          For one bundle checkout, put the same URL in both buy links.
-          <div class="stack">
-            <article class="product">
-              <img class="product-image" src="IMAGE_SRC_1" alt="IMAGE_ALT_1" width="800" height="800">
-              <div class="product-details">
-                <h3 class="product-name">PRODUCT_NAME_1</h3>
-                <p class="product-size">SIZE_OR_COUNT_1</p>
-                <p class="product-price"><span class="sr-only">Price </span>PRICE_1</p>
-                <p class="coach-note">
-                  <span class="coach-note-kicker">Why I use it</span>
-                  COACH_NOTE_1
-                </p>
-                <a class="btn-primary" href="BUY_LINK_1">Buy</a>
-              </div>
-            </article>
-            <article class="product">
-              <img class="product-image" src="IMAGE_SRC_2" alt="IMAGE_ALT_2" width="800" height="800">
-              <div class="product-details">
-                <h3 class="product-name">PRODUCT_NAME_2</h3>
-                <p class="product-size">SIZE_OR_COUNT_2</p>
-                <p class="product-price"><span class="sr-only">Price </span>PRICE_2</p>
-                <p class="coach-note">
-                  <span class="coach-note-kicker">Why I use it</span>
-                  COACH_NOTE_2
-                </p>
-                <a class="btn-primary" href="BUY_LINK_2">Buy</a>
-              </div>
-            </article>
-          </div>
-        -->
-        <div class="stack-placeholder">
-          <div class="product-placeholder">
-            <div class="product-image-slot" aria-hidden="true">
-              <span class="slot-mark">◈</span>
-              <span class="slot-label">Coming soon</span>
-            </div>
-            <div class="product-details">
-              <p class="sr-only">First product in the stack. Coming soon</p>
-              <p class="coach-note">
-                <span class="coach-note-kicker">Why I use it</span>
-                Coach note coming soon
-              </p>
-            </div>
-          </div>
-          <div class="product-placeholder">
-            <div class="product-image-slot" aria-hidden="true">
-              <span class="slot-mark">◈</span>
-              <span class="slot-label">Coming soon</span>
-            </div>
-            <div class="product-details">
-              <p class="sr-only">Second product in the stack. Coming soon</p>
-              <p class="coach-note">
-                <span class="coach-note-kicker">Why I use it</span>
-                Coach note coming soon
-              </p>
-            </div>
-          </div>
+        <div class="take-copy">
+          <p class="take-brand">GNC AMP</p>
+          <h3>Creabolic™</h3>
+          <p class="take-meta">Unflavored (neutral flavor) · 30 servings · 11.7 oz (332 g)</p>
+          <p class="take-price">Price coming soon</p>
+          <p class="take-note">
+            <span class="take-note-kicker">Why I take it</span>
+            Jake's note coming soon
+          </p>
         </div>
-        <div class="stack-actions">
-          <button class="btn-soon" type="button" disabled aria-label="Coming soon: Cut Stack">Coming soon</button>
-        </div>
-      </div>
-    </section>
+        <a class="btn-primary" href="#request" data-product="GNC AMP Creabolic, Unflavored, 30 servings" aria-label="Request this: GNC AMP Creabolic, Unflavored">Request this</a>
+      </article>
 
-    <section class="supp-card" id="multivitamin" aria-labelledby="multivitamin-title">
-      <div class="supp-head">
-        <p class="supp-index">05</p>
-        <h2 id="multivitamin-title">Multivitamin</h2>
-        <p class="supp-desc">Several vitamins and minerals in one serving.</p>
-      </div>
-      <div class="product-slot">
-        <!--
-          PRODUCT BLOCK: Multivitamin
-          One product. Fields: image (src and alt), name, size/count, price, coach note, buy link.
-          To publish: delete the product-placeholder div below, then uncomment this article and replace every ALL_CAPS field.
-          <article class="product">
-            <img class="product-image" src="IMAGE_SRC" alt="IMAGE_ALT" width="800" height="800">
-            <div class="product-details">
-              <h3 class="product-name">PRODUCT_NAME</h3>
-              <p class="product-size">SIZE_OR_COUNT</p>
-              <p class="product-price"><span class="sr-only">Price </span>PRICE</p>
-              <p class="coach-note">
-                <span class="coach-note-kicker">Why I use it</span>
-                COACH_NOTE
-              </p>
-              <a class="btn-primary" href="BUY_LINK">Buy</a>
-            </div>
-          </article>
-        -->
-        <div class="product-placeholder">
-          <div class="product-image-slot" aria-hidden="true">
-            <span class="slot-mark">◈</span>
-            <span class="slot-label">Coming soon</span>
-          </div>
-          <div class="product-details">
-            <p class="sr-only">Coming soon</p>
-            <p class="coach-note">
-              <span class="coach-note-kicker">Why I use it</span>
-              Coach note coming soon
-            </p>
-            <button class="btn-soon" type="button" disabled aria-label="Coming soon: Multivitamin">Coming soon</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    </div>
   </div>
-</div>
+</section>
 
 <div class="divider"></div>
+
+<section class="catalog" id="request" aria-labelledby="catalog-heading">
+  <div class="catalog-inner">
+    <p class="section-eyebrow">Anything else</p>
+    <h2 class="section-title" id="catalog-heading">Want something else? Anything GNC carries, I can get for you.</h2>
+    <p class="catalog-lead">Look through their site, then send me the product. I place the order. You do not check out on GNC.</p>
+    <a class="btn-primary" href="https://www.gnc.com" target="_blank" rel="noopener noreferrer">Browse GNC's catalog</a>
+    <p class="browse-note">Browse only. Don't buy there. Send me the product and I'll get it for you.</p>
+    <p class="process-note">You pay Jake up front. He picks it up weekly from GNC in San Antonio. Then you pick it up at the gym, or he ships it and you pay the shipping.</p>
+
+    <form id="supplement-request" class="request-form" action="https://formspree.io/f/mvzjknnl" method="POST">
+      <input type="hidden" name="_subject" value="Supplement request">
+      <div class="form-field">
+        <label for="request-name">Name</label>
+        <input id="request-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="form-field">
+        <label for="request-contact">Phone or email</label>
+        <input id="request-contact" name="contact" type="text" autocomplete="tel" inputmode="text" required>
+      </div>
+      <div class="form-field">
+        <label for="request-product">Product name or link</label>
+        <textarea id="request-product" name="product" required></textarea>
+      </div>
+      <div class="form-field">
+        <label for="request-qty">Quantity</label>
+        <input id="request-qty" name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric" required>
+      </div>
+      <fieldset class="choices">
+        <legend class="choice-legend">How should Jake get it to you?</legend>
+        <label class="choice">
+          <input type="radio" name="fulfillment" value="Local pickup at my gym (no shipping fee)" required>
+          <span>Local pickup at my gym (no shipping fee)</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="fulfillment" value="Ship to me (buyer pays shipping)">
+          <span>Ship to me (buyer pays shipping)</span>
+        </label>
+      </fieldset>
+      <div class="form-actions">
+        <button class="form-submit" type="submit">Send request to Jake</button>
+        <a class="text-jake" id="text-jake" href="sms:+12106295985">Text Jake at (210) 629-5985</a>
+      </div>
+      <p class="request-status" id="request-status" role="status"></p>
+    </form>
+    <div class="request-success" id="request-success" hidden>
+      <h3>Request sent</h3>
+      <p>Jake has the request. You pay him up front. He picks it up on his weekly GNC run in San Antonio, then you grab it at the gym or he ships it.</p>
+    </div>
+  </div>
+</section>
 
 <section class="order-strip" aria-labelledby="order-heading">
   <div class="order-inner">
@@ -448,20 +325,87 @@ footer.site-footer{border-top:none}
     <dl class="order-grid">
       <div class="order-item">
         <dt>How to order</dt>
-        <dd>Details coming soon</dd>
+        <dd>Send a request on this page. You pay Jake up front. There is no checkout here yet.</dd>
       </div>
       <div class="order-item">
         <dt>Local pickup in San Antonio</dt>
-        <dd>Details coming soon</dd>
+        <dd>Local pickup at the gym, no shipping fee, after Jake's weekly pickup from GNC in San Antonio.</dd>
       </div>
       <div class="order-item">
         <dt>Shipping</dt>
-        <dd>Details coming soon</dd>
+        <dd>Jake can ship it. The buyer pays shipping.</dd>
       </div>
     </dl>
   </div>
 </section>
 </main>
+<script>
+(function () {
+  var form = document.getElementById('supplement-request');
+  var product = document.getElementById('request-product');
+  var sms = document.getElementById('text-jake');
+  var status = document.getElementById('request-status');
+  var success = document.getElementById('request-success');
+  if (!form || !product || !sms) return;
+
+  function messageBody() {
+    var data = new FormData(form);
+    return [
+      'Supplement request for Bodies By Jake',
+      'Name: ' + (data.get('name') || ''),
+      'Contact: ' + (data.get('contact') || ''),
+      'Product: ' + (data.get('product') || ''),
+      'Quantity: ' + (data.get('quantity') || ''),
+      'Fulfillment: ' + (data.get('fulfillment') || '')
+    ].join('\n');
+  }
+
+  function refreshSms() {
+    sms.href = 'sms:+12106295985?body=' + encodeURIComponent(messageBody());
+  }
+
+  document.querySelectorAll('[data-product]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      product.value = link.getAttribute('data-product') || '';
+      refreshSms();
+    });
+  });
+
+  form.addEventListener('input', refreshSms);
+  form.addEventListener('change', refreshSms);
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    status.textContent = '';
+    var contact = String(form.contact.value || '').trim();
+    var emailish = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    var phoneish = contact.replace(/\D/g, '').length >= 10;
+    if (!emailish && !phoneish) {
+      status.textContent = 'Enter a phone number or an email address.';
+      form.contact.focus();
+      return;
+    }
+    var button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (response) {
+      if (!response.ok) throw new Error('send failed');
+      form.hidden = true;
+      success.hidden = false;
+    }).catch(function () {
+      refreshSms();
+      status.textContent = 'The form did not send. Use the text link to reach Jake at (210) 629-5985.';
+      button.disabled = false;
+    });
+  });
+
+  refreshSms();
+})();
+</script>
+
 
 <aside class="footer-disclaimer" aria-label="FDA disclaimer">
   <p>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</p>
