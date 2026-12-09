@@ -1,6 +1,7 @@
 {
   "rewrites": [
-    { "source": "/shop", "destination": "/shop.html" }
+    { "source": "/shop", "destination": "/shop.html" },
+    { "source": "/about", "destination": "/about-jacob-murillo.html" }
   ],
   "redirects": [
     {
