@@ -262,10 +262,6 @@ ul.breakdown li.total{color:var(--white);font-weight:600;border-bottom:none;bord
 .blog-article li{margin:0 0 .9rem;line-height:1.75;color:var(--white);padding-left:.25rem}
 .blog-article li strong{font-weight:600}
 .blog-article h3{font-family:'Inter',sans-serif;font-weight:600;font-size:1.15rem;line-height:1.4;letter-spacing:0;margin:1.85rem 0 .65rem;color:var(--white)}
-.blog-article .faq-list{margin-top:.25rem}
-.blog-article h3.faq-q{margin:0;font-size:1.02rem;cursor:default}
-.blog-article h3.faq-q:hover{color:var(--white)}
-.blog-article .faq-a,.blog-article .faq-a.open{display:block}
 .blog-article ol.references a{overflow-wrap:anywhere}
 .manuscript-rule{border:0;height:1px;background:var(--border);margin:2rem 0 1.75rem}
 .blog-faq{margin-top:1rem}
@@ -400,24 +396,24 @@ ul.breakdown li.total{color:var(--white);font-weight:600;border-bottom:none;bord
 <p>I’m Jacob Murillo, an NCSF-certified sports nutrition specialist, professional natural bodybuilder, and personal trainer who’s been training clients in San Antonio since 2014.</p>
 <p>If you want help developing training and nutrition habits that align with your goals, in person or online, <a href="#consult">book a free consultation</a>.</p>
 <p>This article is for educational purposes and is not intended to replace individualized medical advice.</p>
-<h2 id="faq-heading">Frequently Asked Questions About Creatine</h2>
 <section class="blog-faq" id="faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Frequently Asked Questions About Creatine</h2>
 <div class="faq-list">
 <div class="faq-item">
-  <h3 class="faq-q">Do I need to cycle off creatine?</h3>
-  <div class="faq-a open">No. There is no established requirement for healthy adults to periodically stop taking creatine at recommended doses. (<a href="#ref-1">Kreider et al., 2017</a>; <a href="#ref-6">Jagim et al., 2018</a>)</div>
+<button class="faq-q" onclick="toggleFaq(this)">Do I need to cycle off creatine?<span class="faq-arrow">↓</span></button>
+<div class="faq-a">No. There is no established requirement for healthy adults to periodically stop taking creatine at recommended doses. (<a href="#ref-1">Kreider et al., 2017</a>; <a href="#ref-6">Jagim et al., 2018</a>)</div>
 </div>
 <div class="faq-item">
-  <h3 class="faq-q">Can I take creatine with coffee or protein powder?</h3>
-  <div class="faq-a open">Yes. Research on caffeine and creatine interactions has produced mixed findings, but there is no established requirement to avoid consuming them on the same day. If combining them causes digestive discomfort, try taking them separately. (<a href="#ref-7">Antonio et al., 2025</a>)</div>
+<button class="faq-q" onclick="toggleFaq(this)">Can I take creatine with coffee or protein powder?<span class="faq-arrow">↓</span></button>
+<div class="faq-a">Yes. Research on caffeine and creatine interactions has produced mixed findings, but there is no established requirement to avoid consuming them on the same day. If combining them causes digestive discomfort, try taking them separately. (<a href="#ref-7">Antonio et al., 2025</a>)</div>
 </div>
 <div class="faq-item">
-  <h3 class="faq-q">What happens when I stop taking creatine?</h3>
-  <div class="faq-a open">Muscle creatine stores generally return toward baseline over four to six weeks. You may lose some associated water weight, but stopping creatine doesn’t automatically erase the muscle you’ve built through resistance training. (<a href="#ref-1">Kreider et al., 2017</a>)</div>
+<button class="faq-q" onclick="toggleFaq(this)">What happens when I stop taking creatine?<span class="faq-arrow">↓</span></button>
+<div class="faq-a">Muscle creatine stores generally return toward baseline over four to six weeks. You may lose some associated water weight, but stopping creatine doesn’t automatically erase the muscle you’ve built through resistance training. (<a href="#ref-1">Kreider et al., 2017</a>)</div>
 </div>
 <div class="faq-item">
-  <h3 class="faq-q">Can creatine affect my kidney function blood test?</h3>
-  <div class="faq-a open">Creatine supplementation can increase serum creatinine, a marker commonly used to estimate kidney function, without necessarily indicating kidney damage. Let your healthcare provider know you’re supplementing so they can interpret your results appropriately. (<a href="#ref-2">Antonio et al., 2021</a>)</div>
+<button class="faq-q" onclick="toggleFaq(this)">Can creatine affect my kidney function blood test?<span class="faq-arrow">↓</span></button>
+<div class="faq-a">Creatine supplementation can increase serum creatinine, a marker commonly used to estimate kidney function, without necessarily indicating kidney damage. Let your healthcare provider know you’re supplementing so they can interpret your results appropriately. (<a href="#ref-2">Antonio et al., 2021</a>)</div>
 </div>
 </div>
 </section>
