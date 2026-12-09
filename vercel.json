@@ -1,9 +1,14 @@
 {
   "rewrites": [
     { "source": "/shop", "destination": "/shop.html" },
-    { "source": "/about", "destination": "/about-jacob-murillo.html" }
+    { "source": "/about", "destination": "/about.html" }
   ],
   "redirects": [
+    {
+      "source": "/about-jacob-murillo.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "bodiesbyjake.vercel.app" }],
