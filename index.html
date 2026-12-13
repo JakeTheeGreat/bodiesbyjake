@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18627360130"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18627360130');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a && typeof gtag === 'function') {
+      gtag('event', 'conversion', { 'send_to': 'AW-18627360130/U5zXCNeQpssdEILrm7JF' });
+    }
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="Personal trainer in San Antonio, near you at 9100 Wurzbach Rd. Private gym trainer and strength coach in the Medical Center, or online from $99/mo.">
 <link rel="canonical" href="https://www.bodiesbyjake.com/">
@@ -1074,6 +1088,20 @@
     letter-spacing: 0.05em;
   }
 
+  .footer-privacy {
+    flex: 1 0 100%;
+    margin: 0.85rem 0 0;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.68rem;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .footer-privacy a { color: var(--gold); text-decoration: none; }
+  .footer-privacy a:hover { color: var(--gold-lt); }
+
   /* ── FAQ ── */
   .faq-list {
     margin-top: 3rem;
@@ -2003,6 +2031,7 @@
     </div>
     <div class="footer-copy">© 2026 Bodies By Jake Personal Training LLC</div>
   </div>
+  <p class="footer-privacy">Privacy: This site uses Google Ads conversion tracking (cookies) to measure ad calls and free assessment form submissions handled via Formspree. We don't sell your personal information. Questions? Call <a href="tel:+12106295985">(210) 629-5985</a>.</p>
 </footer>
 
 <script>
@@ -2030,6 +2059,9 @@
         headers: { 'Accept': 'application/json' }
       });
       if (response.ok) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18627360130/zH0UCNSQpssdEILrm7JF' });
+        }
         form.style.display = 'none';
         document.getElementById('formSuccess').style.display = 'block';
       } else {
