@@ -123,10 +123,10 @@ nav{position:relative;display:flex;align-items:center;justify-content:space-betw
 .nav-social-icon{color:var(--muted);text-decoration:none;transition:color .2s;display:flex;align-items:center}
 .nav-social-icon:hover{color:var(--gold)}
 .nav-social-icon svg{width:17px;height:17px;fill:currentColor}
-.urgency-banner{background:var(--gold);color:var(--black);text-align:center;padding:12px 5vw;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:99}
+.urgency-banner{background:var(--gold);color:var(--black);text-align:center;padding:12px 5vw;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:99;text-wrap:balance}
 .urgency-banner a{color:var(--black);text-decoration:underline;font-weight:700;white-space:nowrap;display:inline-block;margin-left:1rem}
 .urgency-dot{display:inline-block;width:8px;height:8px;background:var(--black);border-radius:50%;margin-right:8px;animation:pulse 1.8s ease-in-out infinite;vertical-align:middle}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}@media (prefers-reduced-motion:reduce){.urgency-dot{animation:none}}
 .hero{padding:calc(var(--top-h,124px) + 24px) 5vw 80px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(201,168,76,.07) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(201,168,76,.04) 0%,transparent 60%);pointer-events:none}
 .hero-eyebrow,.section-eyebrow{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
@@ -270,15 +270,17 @@ ul.breakdown li.total{color:var(--white);font-weight:600;border-bottom:none;bord
 
 </style>
   <link rel="stylesheet" href="/css/listen.css"/>
+<script src="/js/banner.js"></script>
 </head>
 <body>
 
 <header class="site-top">
 <div class="urgency-banner">
-  <span class="urgency-dot"></span>
-  Only 3 in-person spots remaining this month — 2 already claimed
-  <a href="#consult">Reserve yours →</a>
+  <span class="urgency-dot" aria-hidden="true"></span>
+  <span class="urgency-text">Now booking free in-person fitness assessments in San Antonio</span>
+  <a href="/#consult">Book yours →</a>
 </div>
+<script>if(window.bbjApplyUrgencyBanner)bbjApplyUrgencyBanner(document.currentScript.previousElementSibling);</script>
 <nav>
   <a href="../index.html" class="nav-logo">Bodies By Jake</a>
   <ul class="nav-links">
