@@ -1,8 +1,9 @@
 /**
  * Bodies By Jake — Listen
- * Prefers a pre-recorded narration MP3 when /audio/<slug>.mp3 exists
- * (every page and blog post; / -> home.mp3, /blog/ -> blog.mp3). Falls back to the browser Web Speech API with
- * follow-along highlighting. Shared by every page that includes this file.
+ * Individual blog posts only (/blog/<slug>.html). Plays /audio/<slug>.mp3.
+ * If that file is missing, falls back to the browser Web Speech API with
+ * follow-along highlighting. Other pages must not include this file: they
+ * have no narration and must not fall back to speech synthesis.
  */
 (function (root) {
   'use strict';
@@ -825,6 +826,7 @@
     if (state.inited) return state;
     state.inited = true;
     var kind = pageKind();
+    if (kind !== 'blog-post') return state;
     var placement = findPlacement(kind);
     if (!placement) return state;
 
