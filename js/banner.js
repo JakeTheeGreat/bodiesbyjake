@@ -45,7 +45,7 @@
     },
     {
       text: "Read Jake's latest on the blog",
-      href: '/blog/giving-back-nff-championships-volunteer-recap.html',
+      href: '/blog/protein-without-the-shake-bro-culture.html',
       cta: 'Read the post →'
     },
     {
