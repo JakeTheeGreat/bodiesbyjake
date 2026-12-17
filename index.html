@@ -249,6 +249,7 @@
     text-transform: uppercase;
     position: relative;
     z-index: 99;
+    text-wrap: balance;
   }
   .urgency-banner a {
     color: var(--black);
@@ -270,6 +271,9 @@
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.4; transform: scale(0.75); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .urgency-dot { animation: none; }
   }
 
   /* ── FAQ ── */
@@ -1305,16 +1309,18 @@
 
 </style>
   <link rel="stylesheet" href="/css/listen.css"/>
+<script src="/js/banner.js"></script>
 </head>
 <body>
 
 <!-- URGENCY BANNER -->
 <header class="site-top" id="top">
 <div class="urgency-banner">
-  <span class="urgency-dot"></span>
-  Only 3 in-person spots remaining this month — 2 already claimed
-  <a href="#consult">Reserve yours →</a>
+  <span class="urgency-dot" aria-hidden="true"></span>
+  <span class="urgency-text">Now booking free in-person fitness assessments in San Antonio</span>
+  <a href="/#consult">Book yours →</a>
 </div>
+<script>if(window.bbjApplyUrgencyBanner)bbjApplyUrgencyBanner(document.currentScript.previousElementSibling);</script>
 
 <!-- NAV -->
 <nav>
