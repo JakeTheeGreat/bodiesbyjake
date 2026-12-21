@@ -1,7 +1,8 @@
 {
   "rewrites": [
     { "source": "/shop", "destination": "/shop.html" },
-    { "source": "/about", "destination": "/about.html" }
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/free-assessment", "destination": "/free-assessment.html" }
   ],
   "redirects": [
     {
