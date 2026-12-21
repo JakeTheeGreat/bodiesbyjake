@@ -96,15 +96,16 @@
     white-space: nowrap;
   }
 
-  .hero {
-    padding: 18px 16px 8px;
-    position: relative;
-  }
-  .hero::before {
+  .lp-top { position: relative; }
+  .lp-top::before {
     content: '';
     position: absolute; inset: 0;
     background: radial-gradient(ellipse 70% 50% at 80% 0%, rgba(201,168,76,0.09) 0%, transparent 70%);
     pointer-events: none;
+  }
+  .hero {
+    padding: 18px 16px 8px;
+    position: relative;
   }
   .hero-eyebrow {
     position: relative;
@@ -460,11 +461,25 @@
     .hero { padding-top: 36px; }
     .hero-actions { max-width: 520px; }
     .book-card, .coach, .loc-card { max-width: 640px; }
-    .review-grid, .result-grid, .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .review-grid, .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .result-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .coach { grid-template-columns: 280px 1fr; align-items: center; max-width: 860px; }
     .sticky-bar { max-width: 520px; left: auto; right: 16px; bottom: 16px; border: 1px solid rgba(201,168,76,0.28); }
     body { padding-bottom: 96px; }
+  }
+  @media (min-width: 980px) {
+    .lp-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: 2.4rem;
+      align-items: start;
+      padding: 40px 6vw 36px;
+    }
+    .lp-top .hero,
+    .lp-top .book { padding: 0; }
+    .lp-top .hero-actions,
+    .lp-top .book-card { max-width: none; }
+    .lp-top .hero h1 { font-size: clamp(3.2rem, 5vw, 4.6rem); }
   }
 </style>
 </head>
@@ -475,6 +490,7 @@
 </header>
 
 <main id="top">
+  <div class="lp-top">
   <section class="hero" aria-labelledby="hero-heading">
     <p class="hero-eyebrow">San Antonio · Medical Center</p>
     <h1 id="hero-heading">Free Fitness Assessment<br><em>in San Antonio</em></h1>
@@ -535,6 +551,7 @@
       </div>
     </div>
   </section>
+  </div>
 
   <div class="divider"></div>
 
@@ -716,8 +733,9 @@
     if (e) e.preventDefault();
     var book = document.getElementById('book');
     var name = document.getElementById('name');
+    if (name) name.focus({ preventScroll: true });
     if (book) book.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (name) setTimeout(function () { name.focus({ preventScroll: true }); }, 280);
+    if (name) name.focus({ preventScroll: true });
   }
   document.getElementById('heroBook').addEventListener('click', focusBook);
   document.getElementById('barBook').addEventListener('click', focusBook);
