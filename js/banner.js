@@ -45,7 +45,7 @@
     },
     {
       text: "Read Jake's latest on the blog",
-      href: '/blog/protein-without-the-shake-bro-culture.html',
+      href: '/blog/no-better-time-to-get-back-to-it.html',
       cta: 'Read the post →'
     },
     {
