@@ -45,7 +45,7 @@
     },
     {
       text: "Read Jake's latest on the blog",
-      href: '/blog/what-to-look-for-in-a-personal-trainer-san-antonio.html',
+      href: '/blog/no-better-time-to-get-back-to-it.html',
       cta: 'Read the post →'
     },
     {
